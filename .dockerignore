@@ -1,0 +1,9 @@
+**/node_modules
+web/dist
+.venv
+data
+models
+results
+submission
+runs.db
+.env*

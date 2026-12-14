@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/
+!web/public/data/
+models/
+results/*
+!results/*.csv
+submission/
+runs.db
+node_modules/
+web/dist/
+.env*
