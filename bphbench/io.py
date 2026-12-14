@@ -1,4 +1,6 @@
 """Read one table holding metadata columns and embedding dimensions."""
+from importlib.resources import as_file, files
+
 import pandas as pd
 
 from .core import META, BenchError
@@ -21,3 +23,9 @@ def read_table(source, compression="infer"):
     if not 2 <= dims.shape[1] <= MAX_DIMS:
         raise BenchError(f"Expected 2 to {MAX_DIMS} numeric embedding columns, found {dims.shape[1]}.")
     return dims.to_numpy("float32"), df[[c for c in (*META, "cell_id") if c in df.columns]]
+
+
+def reference_cells() -> pd.DataFrame:
+    """The 40,354 reference cells (cell_id, donor, study, label), in the row order an embedding must follow."""
+    with as_file(files("bphbench") / "reference" / "cells.csv.gz") as path:
+        return pd.read_csv(path)

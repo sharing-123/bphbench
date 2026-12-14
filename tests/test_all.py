@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 from fastapi.testclient import TestClient
 
-from bphbench import BenchError, evaluate
+from bphbench import BenchError, evaluate, reference_cells
 from server.app import create_app
 
 
@@ -51,6 +51,12 @@ def test_bad_input_is_rejected(breaker):
 @pytest.fixture
 def client(tmp_path):
     return TestClient(create_app(f"sqlite:///{tmp_path / 't.db'}"))
+
+
+def test_reference_cells_follow_the_published_table():
+    cells = reference_cells()
+    assert len(cells) == 40354 and cells.donor.nunique() == 59
+    assert {"cell_id", "donor", "study", "label"} <= set(cells.columns)
 
 
 def test_detail_adds_map_and_confusion():

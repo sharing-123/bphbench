@@ -11,3 +11,4 @@ runs.db
 node_modules/
 web/dist/
 .env*
+dist/

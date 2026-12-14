@@ -1,4 +1,6 @@
 """The benchmark protocol: donor-grouped CV, one held-out study, study mixing and silhouette."""
+import warnings
+
 import numpy as np
 import pandas as pd
 from sklearn.decomposition import PCA
@@ -10,6 +12,9 @@ from sklearn.neighbors import NearestNeighbors
 from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
+
+# scikit-learn 1.10 renames C to alpha; C is kept so that older releases still work
+warnings.filterwarnings("ignore", message="'C' was deprecated", category=FutureWarning)
 
 META = ("donor", "study", "label")
 IGNORED_LABELS = ("ambiguous", "NA")
