@@ -7,7 +7,7 @@ RUN npm run build
 
 FROM python:3.12-slim
 WORKDIR /app
-COPY pyproject.toml README.md LICENSE NOTICE ./
+COPY pyproject.toml README.md PYPI.md LICENSE NOTICE ./
 COPY bphbench ./bphbench
 COPY server ./server
 RUN pip install --no-cache-dir ".[server]"
