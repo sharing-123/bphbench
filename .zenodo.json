@@ -4,6 +4,6 @@
   "description": "Benchmark, command line tool and web atlas for testing cell representations on public benign prostatic hyperplasia data. Research use only.",
   "creators": [{ "name": "Rafi, Muhammad Allam" }],
   "license": "MIT",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "keywords": ["single-cell", "benchmark", "prostate", "foundation models"]
 }
