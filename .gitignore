@@ -4,6 +4,7 @@ __pycache__/
 data/
 !web/public/data/
 models/
+!web/public/models/
 results/*
 !results/*.csv
 submission/

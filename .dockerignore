@@ -3,6 +3,7 @@ web/dist
 .venv
 data
 models
+!web/public/models
 results
 submission
 runs.db
